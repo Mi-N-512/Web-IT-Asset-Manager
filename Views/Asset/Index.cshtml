@@ -1,0 +1,48 @@
+@model IEnumerable<ITAssetManagementApp.Models.Asset>
+
+@{
+    ViewData["Title"] = "IT Assets";
+}
+
+<h2 class="text-center mb-4">IT Assets</h2>
+
+<!-- Create Button: Only visible to ITManager -->
+@if (User.IsInRole("ITManager"))
+{
+    <p class="text-end">
+        <a asp-action="Create" class="btn btn-success">Create New Asset</a>
+    </p>
+}
+
+<!-- Search Form -->
+<form asp-action="Index" method="get" class="d-flex justify-content-center mb-4">
+    <input type="text" name="searchString" class="form-control w-50 me-2" placeholder="Search by ID, Name, or Description" />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<!--  Display Assets using Bootstrap Cards -->
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var asset in Model)
+    {
+        <div class="col">
+            <div class="card border-primary shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@asset.Name</h5>
+                    <p><strong>ID:</strong> @asset.Id</p>
+                    <p><strong>Description:</strong> @asset.Description</p>
+                    <p><strong>Serial:</strong> @asset.SerialNumber</p>
+                    <p><strong>Purchased:</strong> @asset.PurchasedDate.ToShortDateString()</p>
+                    <p><strong>Condition:</strong> @asset.Condition</p>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@asset.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Details" asp-route-id="@asset.Id" class="btn btn-sm btn-info">Details</a>
+                    @if (User.IsInRole("ITManager"))
+                    {
+                        <a asp-action="Delete" asp-route-id="@asset.Id" class="btn btn-sm btn-danger">Delete</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

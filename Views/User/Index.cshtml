@@ -1,0 +1,32 @@
+@model List<ITAssetManagementApp.Models.UserRoleViewModel>
+
+<h2 class="text-center mb-4">Manage Users</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@(user.IsITManager ? "ITManager" : "ITSupport/ITIntern")</td>
+                <td>
+                    @if (!user.IsITManager)
+                    {
+                        <form asp-action="Promote" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@user.UserId" />
+                            <button class="btn btn-sm btn-success">Promote</button>
+                        </form>
+                    }
+                    <a asp-action="AssetsByUser" asp-route-id="@user.UserId" class="btn btn-sm btn-info">View Assets</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

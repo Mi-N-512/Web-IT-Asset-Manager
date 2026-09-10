@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Bootstrap Carousel -->
+<div id="carouselExample" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="~/images/assets_banner.jpg" class="d-block w-100" alt="Assets">
+        </div>
+        <div class="carousel-item">
+            <img src="~/images/team.jpg" class="d-block w-100" alt="Team">
+        </div>
+    </div>
+</div>
+
+<!-- Welcome Section -->
+<div class="text-center mb-5">
+    <h1 class="display-4 fw-bold text-primary">Welcome to the IT Asset Manager</h1>
+    <p class="lead">Securely track, manage, and organize all your IT equipment in one place.</p>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Assets" asp-action="Index" class="btn btn-primary btn-lg">Go to Assets</a>
+    }
+    else
+    {
+        <div class="mt-4">
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-success btn-lg me-2">Register</a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    }
+</div>
+
+<!--Features Section -->
+<div class="container mb-5">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <i class="bi bi-hdd-network fs-1 text-info"></i>
+            <h3 class="text-info">Centralized Tracking</h3>
+            <p>Keep all your IT assets organized and up-to-date in one dashboard.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-shield-lock fs-1 text-success"></i>
+            <h3 class="text-success">Secure Roles</h3>
+            <p>Protect your system with role-based access (IT Manager vs Support).</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-phone fs-1 text-primary"></i>
+            <h3 class="text-primary">Responsive Design</h3>
+            <p>Works beautifully on desktops, tablets, and mobile phones.</p>
+        </div>
+    </div>
+</div>
+
+<!--About Section -->
+<div class="container mb-5">
+    <h2 class="text-center text-secondary">About This System</h2>
+    <p class="text-center">
+        This IT Asset Management System was built to simplify how organizations handle their technology infrastructure.
+        Whether you're tracking laptops, network devices, or user roles, this platform is designed to be easy, secure, and accessible.
+    </p>
+</div>
